@@ -2,8 +2,9 @@
 // Validate every developers/<username>.json profile. No dependencies.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const dir = new URL('../developers/', import.meta.url).pathname;
+const dir = fileURLToPath(new URL('../developers/', import.meta.url));
 const files = readdirSync(dir).filter(f => f.endsWith('.json') && !f.startsWith('_'));
 let errors = 0;
 if (!files.length) { console.error('❌ No developer cards found.'); process.exit(1); }
