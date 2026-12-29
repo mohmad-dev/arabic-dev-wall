@@ -13,6 +13,10 @@
 <style>
 :root{--bg:#0b1020;--card:#141a30;--text:#eef1ff;--muted:#9aa3c7;--accent:#2dd4bf;--border:#232b4a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.grid:focus-visible{outline-offset:-3px}
+.skip{position:absolute;top:8px;inset-inline-start:16px;background:var(--card);color:var(--text);padding:8px 12px;border-radius:8px}
+.skip:not(:focus){clip-path:inset(50%)}
 header{padding:48px 20px 8px;text-align:center}
 h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}
 .sub{color:var(--muted);max-width:640px;margin:0 auto}
@@ -23,16 +27,18 @@ input,select{background:var(--card);color:var(--text);border:1px solid var(--bor
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:10px 20px 60px;max-width:1200px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
 .card img{width:56px;height:56px;border-radius:50%}
-.card h3{margin:10px 0 2px}.country{color:var(--muted);font-size:14px}
+.card h2{font-size:1.17em;margin:10px 0 2px}.country{color:var(--muted);font-size:14px}
 .tagline{color:var(--muted);font-size:14px;min-height:20px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{background:#1c2447;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px}
 .badge{color:#06231f;background:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-.links a{color:var(--accent);text-decoration:none;margin-inline-end:14px;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:12px 18px}
+.links a{color:var(--accent);text-decoration:none;font-size:14px}
 footer{text-align:center;color:var(--muted);padding:24px}
 </style>
 </head>
 <body>
+<a class="skip" href="#grid">Skip to developer cards</a>
 <header>
   <h1>🧱 Arabic Dev Wall</h1>
   <p class="sub">Every Arab developer, anywhere in the world, deserves a card on the wall — جدار المطورين العرب.<br>Add yours in 3 minutes: one JSON file, one PR.</p>
@@ -44,7 +50,7 @@ footer{text-align:center;color:var(--muted);padding:24px}
   <label><input type="checkbox" id="open"> Open to work</label>
 </div>
 <p id="count" aria-live="polite"></p>
-<main class="grid" id="grid"></main>
+<main class="grid" id="grid" tabindex="-1" aria-label="Developer cards"></main>
 <footer>Built by the community · <a style="color:var(--accent)" href="https://github.com/mohmad-dev/arabic-dev-wall">GitHub</a></footer>
 <script>
 let profiles=[];
@@ -60,20 +66,20 @@ function render(){
   document.getElementById('grid').innerHTML=list.map(p=>`
     <article class="card">
       <img src="https://github.com/${esc(p.github)}.png?size=112" alt="" loading="lazy">
-      <h3>${esc(p.name)} ${p.lookingForWork?'<span class="badge">Open to work</span>':''}</h3>
+      <h2>${esc(p.name)} ${p.lookingForWork?'<span class="badge">Open to work</span>':''}</h2>
       <div class="country">📍 ${esc(p.country)}</div>
       <p class="tagline">${esc(p.tagline||'')}</p>
       <div class="chips">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
       <div class="links">
-        <a href="https://github.com/${esc(p.github)}">GitHub</a>
-        ${p.portfolio?`<a href="${esc(p.portfolio)}">Portfolio</a>`:''}
-        ${p.linkedin?`<a href="https://www.linkedin.com/in/${esc(p.linkedin)}">LinkedIn</a>`:''}
-        ${p.twitter?`<a href="https://twitter.com/${esc(p.twitter)}">Twitter/X</a>`:''}
+        <a href="https://github.com/${esc(p.github)}" aria-label="GitHub for @${esc(p.github)}">GitHub</a>
+        ${p.portfolio?`<a href="${esc(p.portfolio)}" aria-label="Portfolio for @${esc(p.github)}">Portfolio</a>`:''}
+        ${p.linkedin?`<a href="https://www.linkedin.com/in/${esc(p.linkedin)}" aria-label="LinkedIn for @${esc(p.github)}">LinkedIn</a>`:''}
+        ${p.twitter?`<a href="https://twitter.com/${esc(p.twitter)}" aria-label="Twitter/X for @${esc(p.github)}">Twitter/X</a>`:''}
       </div>
     </article>`).join('') || '<p class="sub">No developers match — try clearing the filters.</p>';
 }
-fetch('data.json').then(r=>r.json()).then(d=>{
-  profiles=d.profiles;
+fetch('developers/index.json').then(r=>r.json()).then(async files=>{
+  profiles=await Promise.all(files.map(file=>fetch('developers/'+file).then(r=>r.json())));
   const sel=document.getElementById('country');
   [...new Set(profiles.map(p=>p.country))].sort().forEach(c=>{
     const o=document.createElement('option');o.value=o.textContent=c;sel.appendChild(o);});
