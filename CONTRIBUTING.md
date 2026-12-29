@@ -14,12 +14,20 @@ CI will validate your file. If it fails, the log tells you exactly what to fix �
 - `stack` as a string → it must be an array: `["Laravel", "React"]`.
 - Portfolio without `https://` → add it.
 
-## Improve the wall itself
+## Maintenance mode
 
-Design, search/filter, translations, accessibility — all welcome.
+As of 2026-12-29 this project is in maintenance mode:
+
+- Adding or updating your own developer card remains open and welcome.
+- Nonessential feature development is frozen. Please do not open PRs for new
+  features, gamification, themes, generators, or other scope expansion.
+- Accepted wall changes are limited to reliability, accessibility, data
+  validation, security, and essential fixes that preserve the working product.
 - Keep the site dependency-free (plain HTML/CSS/JS in `site/`).
 - Run `node scripts/validate.mjs` before opening a PR.
 - One change per PR, with a screenshot for visual changes.
+- If unsure whether a change is essential, open an issue first and explain the
+  concrete problem it fixes.
 
 ## بالعربي
 

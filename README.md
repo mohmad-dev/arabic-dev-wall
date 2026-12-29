@@ -1,5 +1,7 @@
 # 🧱 Arabic Dev Wall — جدار المطورين العرب
 
+> **Maintenance mode (2026-12-29):** This project is in maintenance mode. Adding your developer card remains open and welcome. Nonessential feature development is frozen; work is limited to reliability, accessibility, data validation, and essential fixes that preserve the working wall. Feature requests outside that scope may be closed as not planned. The project is not being deleted or archived.
+
 > Every Arab developer deserves a card on the wall. Add yours in **3 minutes** — one JSON file, one pull request, zero conflicts.
 >
 > كل مطور عربي ليه كارت على الجدار. ضيف نفسك في **3 دقايق** — ملف JSON واحد، PR واحد، من غير أي تعارضات.
@@ -69,7 +71,7 @@ node scripts/build-wall.mjs   # generate site/data.json for the wall page
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) — also for improving the wall itself (design, filters, translations).
+See [CONTRIBUTING.md](CONTRIBUTING.md). In maintenance mode, wall changes are limited to reliability, accessibility, validation, and essential fixes.
 
 ## License
 
